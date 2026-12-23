@@ -85,16 +85,17 @@ jspace-rsa --help
 jspace-extension --help
 ```
 
-Regenerate the experiment-specific figures with:
+Regenerate the experiment-specific figures outside `results/`, whose files are
+frozen (the pixels should match the released figures):
 
 ```bash
 python scripts/make_primary_figure.py \
   --analysis-dir results/confirmatory \
-  --output results/confirmatory/primary_delta.png
+  --output /tmp/primary_delta.png
 
 python scripts/make_extension_figure.py \
   --table results/extension/layer_trajectory_group.csv \
-  --output results/extension/layer_trajectory.png
+  --output /tmp/layer_trajectory.png
 ```
 
 ## Audit the published primary result without model extraction
@@ -116,6 +117,11 @@ repeat model extraction, brain preprocessing, RDM construction or the extension,
 and does not independently validate the original observations. No frozen result
 file is overwritten. CI runs this audit alongside the unit suite.
 
+For the extension, `tests/test_published_extension.py` rederives the group,
+trajectory, prompt and normalization tables from the released participant
+contrasts. `model_rdm_correlations.csv` needs the model RDMs, which are not
+released, and is not checked.
+
 ## Data availability
 
 No NSD images, raw fMRI files, response arrays, captions, credentials, or large
@@ -132,7 +138,7 @@ requires authorized NSD access and the pinned model/lens artifacts recorded in
 
 ## Reproducibility status
 
-- All 16 tests pass on the publication bundle.
+- The unit suite passes; at the submitted state it had 16 tests.
 - Model, lens, and implementation revisions are pinned.
 - The confirmatory plan and dated deviations log are preserved.
 - Unfinished coordinate-control jobs are not included or presented as evidence.
