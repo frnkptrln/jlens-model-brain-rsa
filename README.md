@@ -85,16 +85,18 @@ jspace-rsa --help
 jspace-extension --help
 ```
 
-Regenerate the experiment-specific figures with:
+Regenerate the experiment-specific figures outside `results/`, whose files are
+frozen (with Matplotlib 3.11 the pixels match the released figures; other
+versions can shift the layout by a few pixels):
 
 ```bash
 python scripts/make_primary_figure.py \
   --analysis-dir results/confirmatory \
-  --output results/confirmatory/primary_delta.png
+  --output /tmp/primary_delta.png
 
 python scripts/make_extension_figure.py \
   --table results/extension/layer_trajectory_group.csv \
-  --output results/extension/layer_trajectory.png
+  --output /tmp/layer_trajectory.png
 ```
 
 ## Audit the published primary result without model extraction
@@ -132,7 +134,7 @@ requires authorized NSD access and the pinned model/lens artifacts recorded in
 
 ## Reproducibility status
 
-- All 16 tests pass on the publication bundle.
+- The unit suite passes; at the submitted state it had 16 tests.
 - Model, lens, and implementation revisions are pinned.
 - The confirmatory plan and dated deviations log are preserved.
 - Unfinished coordinate-control jobs are not included or presented as evidence.
