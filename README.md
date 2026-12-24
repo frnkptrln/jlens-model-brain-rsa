@@ -86,7 +86,8 @@ jspace-extension --help
 ```
 
 Regenerate the experiment-specific figures outside `results/`, whose files are
-frozen (the pixels should match the released figures):
+frozen (with Matplotlib 3.11 the pixels match the released figures; other
+versions can shift the layout by a few pixels):
 
 ```bash
 python scripts/make_primary_figure.py \
@@ -119,8 +120,8 @@ file is overwritten. CI runs this audit alongside the unit suite.
 
 For the extension, `tests/test_published_extension.py` rederives the group,
 trajectory, prompt and normalization tables from the released participant
-contrasts. `model_rdm_correlations.csv` needs the model RDMs, which are not
-released, and is not checked.
+contrasts. It does not check the counts in `extension_summary.json`, or
+`model_rdm_correlations.csv`, which needs the unreleased model RDMs.
 
 ## Data availability
 

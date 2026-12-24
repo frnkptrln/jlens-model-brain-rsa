@@ -74,6 +74,8 @@ def test_normalization_control():
     assert len(merged) == len(norm) == 48
     assert merged["delta_final_norm"].to_numpy() == pytest.approx(merged[DELTA].to_numpy())
     change = "moderation_no_final_minus_final"
-    norm[change] = norm["delta_no_final_norm"] - norm["delta_final_norm"]
+    difference = norm["delta_no_final_norm"] - norm["delta_final_norm"]
+    assert norm[change].to_numpy() == pytest.approx(difference.to_numpy(), rel=1e-9, abs=1e-12)
+    norm[change] = difference
     group = _group_summary(norm, ["roi", "location"], change)
     assert_same(group, "extension/normalization_control_group.csv", ["roi", "location"])
