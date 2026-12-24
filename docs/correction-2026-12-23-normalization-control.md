@@ -62,7 +62,7 @@ negative (-.00461)."
 ## 2. "Numerically full rank" is not supported at layers 9 and 18
 
 The paper calls all four Jacobians numerically full rank, in the abstract simply
-"full-rank", and gives effective ranks of 590, 1,157, 2,226 and 2,483 and
+"Full-rank", and gives effective ranks of 590, 1,157, 2,226 and 2,483 and
 condition numbers of about 1.80e6, 2.43e6, 6.25e3 and 2.32e3. From the released
 singular values (2,560 per layer):
 
