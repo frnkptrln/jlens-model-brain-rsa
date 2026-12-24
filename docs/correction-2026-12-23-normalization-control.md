@@ -4,26 +4,27 @@ Date: 23 December 2026. Differs from the submitted state (`e9ae3e8`) by adding
 this reading of released data. No released result, frozen document or
 preregistered test changes.
 
-It concerns two sentences in section 4.3 of the sprint paper "Mind the Gap",
-quoted from `paper/Mind-the-Gap.pdf` as committed in `0d4c566`. That file was
-removed before the submitted state. The README beside it calls it the final
-submission, but it has not been compared with the version handed in to the
-sprint. The paper has three authors; this note does not speak for all of them.
+It concerns two sentences in section 4.3 of the paper submitted to the sprint,
+"Dense Jacobian Transport Changes Model-Brain RSA in a Prompt- and
+Depth-Dependent Manner"
+([project page](https://apartresearch.com/sprints/projects/dense-jacobian-transport-changes-modelbrain-rsa-in-a-prompt-and-depthdependent-manner-c5fk)).
+The paper is not in this repository.
 
-## 1. The no-final-norm effects are misreported
+## 1. The no-final-norm contrasts are misreported
 
-The paper says that without final RMSNorm all layer-18 effects "remained
-negative (-.01557 to -.00695)" and all layer-27 effects became positive
-(+.00201 to +.00910).
+The paper says that without the final normalization the layer-18 contrasts
+"remained negative" in all three regions (-.01557 lateral, -.00695 parietal,
+-.01858 ventral) and that all three layer-27 contrasts "were positive"
+(+.00845, +.00201, +.00910).
 
-Those numbers are not the effects without the norm. They are the column
+Those numbers are not the contrasts without the norm. They are the column
 `mean_delta` of `results/extension/normalization_control_group.csv`, which
 holds the *change* in the J-lens-minus-raw contrast when the norm is removed.
 The contrast itself is the column `delta_no_final_norm` of
 `normalization_control_participants.csv`, which no released group table
 summarises:
 
-| Layer | ROI | With norm | Without norm | Change (the paper's ranges come from this column) | Negative without norm | Exact p, without norm |
+| Layer | ROI | With norm | Without norm | Change (printed in the paper) | Negative without norm | Exact p, without norm |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 18 | ventral | -0.02652 | -0.04510 | -0.01858 | 8/8 | 0.0078 |
 | 18 | lateral | -0.01773 | -0.03330 | -0.01557 | 8/8 | 0.0078 |
@@ -32,9 +33,8 @@ summarises:
 | 27 | lateral | +0.00302 | +0.01146 | +0.00845 | 0/8 | 0.0078 |
 | 27 | parietal | -0.00662 | -0.00461 | +0.00201 | 8/8 | 0.0078 |
 
-Read as changes, the paper's numbers are correct apart from the missing ventral
-value at layer 18, -0.01858: removing the norm lowered the three-ROI mean at
-layer 18 by 0.01370 and raised it at layer 27 by 0.00652, in all eight
+Read as changes, all six are correct: removing the norm lowered the three-ROI
+mean at layer 18 by 0.01370 and raised it at layer 27 by 0.00652, in all eight
 participants each.
 
 P-values are two-sided participant sign-flip tests, exploratory and
@@ -42,13 +42,9 @@ uncorrected.
 
 What this changes:
 
-- **Not all layer-27 effects became positive.** Parietal stayed negative in all
+- **Not all layer-27 contrasts were positive.** Parietal stayed negative in all
   eight participants. Lateral was already positive with the norm. Only ventral
   changed sign.
-- The abstract's "reversed the layer-27 sign" holds for the three-ROI mean:
-  -0.00315 with the norm, +0.00337 without it (6/8 participants positive,
-  exact p = 0.0469). The mean with the norm is not distinguishable from zero
-  (5/8 participants negative, exact p = 0.1406).
 - At layer 18 the reduction did not merely remain. It grew in every ROI.
 - Averaged over both layers and all three ROIs, as in the primary test, the
   contrast without the norm is -0.01583, negative in 8/8 participants. The
@@ -57,16 +53,18 @@ What this changes:
 Normalization still interacts with depth, so the paper's general conclusion,
 and the README's, stands.
 
-Suggested replacement for the paper: "Without final RMSNorm, the reduction was
-larger in all three layer-18 ROIs (-.04510 to -.02671). At layer 27 the
-three-ROI mean became positive (+.00337), with ventral and lateral positive
-and parietal still negative (-.00461)."
+Suggested replacement for the paper: "Without the final normalization, the
+layer-18 reduction was larger in all three regions (-.03330 lateral, -.02671
+parietal, -.04510 ventral), whereas at layer 27 the lateral and ventral
+contrasts were positive (+.01146, +.00326) and the parietal contrast remained
+negative (-.00461)."
 
 ## 2. "Numerically full rank" is not supported at layers 9 and 18
 
-The paper calls all four Jacobians numerically full rank and gives effective
-ranks of 590, 1,157, 2,226 and 2,483. From the released singular values
-(2,560 per layer):
+The paper calls all four Jacobians numerically full rank, in the abstract simply
+"full-rank", and gives effective ranks of 590, 1,157, 2,226 and 2,483 and
+condition numbers of about 1.80e6, 2.43e6, 6.25e3 and 2.32e3. From the released
+singular values (2,560 per layer):
 
 | Layer | Rank at 1e-2 | 1e-3 | 1e-4 | 1e-6 | Stable rank | Effective rank | Energy in first direction |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -80,8 +78,10 @@ the exponential of the entropy of the normalised singular values; the paper
 does not say so.
 
 No singular value is zero: the smallest is 5.6e-7 of the largest at layer 9 and
-4.1e-7 at layer 18. Nothing is lost exactly, and whether these two maps count
-as numerically full rank depends on the tolerance. At every threshold fixed in
+4.1e-7 at layer 18, the inverse of the condition numbers the paper prints.
+Nothing is lost exactly, so what the paper infers, that there is no hard rank
+collapse, stands. Whether these two maps count as numerically full rank depends
+on the tolerance. At every threshold fixed in
 [`dense-transport-diagnostics.md`](dense-transport-diagnostics.md) they fall
 short of 2,560.
 

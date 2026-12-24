@@ -40,9 +40,10 @@ with layer, prompt, and final normalization. The supported conclusion is
 therefore specific: dense Jacobian transport changes model-brain geometry under
 this operationalization, but not in a measurement-invariant direction.
 
-A dated note corrects the no-final-norm control in section 4.3 of the sprint
-paper "Mind the Gap" (PDF in commit `0d4c566`, not in the current tree) and
-qualifies its statement on the rank of the Jacobians:
+A dated note corrects the no-final-norm control in section 4.3 of the submitted
+paper, "Dense Jacobian Transport Changes Model-Brain RSA in a Prompt- and
+Depth-Dependent Manner" ([project page](https://apartresearch.com/sprints/projects/dense-jacobian-transport-changes-modelbrain-rsa-in-a-prompt-and-depthdependent-manner-c5fk)),
+and qualifies its statement on the rank of the Jacobians:
 [`docs/correction-2026-12-23-normalization-control.md`](docs/correction-2026-12-23-normalization-control.md).
 The primary result is unaffected.
 
