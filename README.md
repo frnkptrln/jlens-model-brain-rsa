@@ -35,6 +35,10 @@ The preregistered aggregate RSA was lower after dense Jacobian transport:
 - exact two-sided sign-flip p: `0.0078125`
 - participant direction: `8/8` negative
 
+The preregistration predicted the opposite direction, that Jacobian transport
+"increases alignment in high-level visual cortex at workspace-candidate middle
+layers" ([hypothesis and test](docs/preregistration.md#confirmatory-hypothesis-and-test)).
+
 The frozen extension found that the sign and magnitude of the contrast varied
 with layer, prompt, and final normalization. The supported conclusion is
 therefore specific: dense Jacobian transport changes model-brain geometry under
