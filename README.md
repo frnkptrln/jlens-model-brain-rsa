@@ -118,11 +118,6 @@ repeat model extraction, brain preprocessing, RDM construction or the extension,
 and does not independently validate the original observations. No frozen result
 file is overwritten. CI runs this audit alongside the unit suite.
 
-For the extension, `tests/test_published_extension.py` rederives the group,
-trajectory, prompt and normalization tables from the released participant
-contrasts. It does not check the counts in `extension_summary.json`, or
-`model_rdm_correlations.csv`, which needs the unreleased model RDMs.
-
 ## Data availability
 
 No NSD images, raw fMRI files, response arrays, captions, credentials, or large
